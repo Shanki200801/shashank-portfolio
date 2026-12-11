@@ -15,8 +15,8 @@ const escapeHtml = (value: string) =>
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const name = typeof body.name === "string" ? body.name.trim() : "";
-    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const name = typeof body.name === "string" ? body.name.replace(/[\r\n]+/g, " ").trim().slice(0, 120) : "";
+    const email = typeof body.email === "string" ? body.email.trim().slice(0, 254) : "";
     const message = typeof body.message === "string" ? body.message.trim() : "";
     // Honeypot: real users never fill a hidden field, bots usually do.
     const website = typeof body.website === "string" ? body.website.trim() : "";
