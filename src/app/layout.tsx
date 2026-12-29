@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -120,6 +121,7 @@ export default function RootLayout({
         <Navbar />
         <main className="pt-16">{children}</main>
         <Footer />
+        <Script src="https://tally.shashank200801.workers.dev/t.js" data-site="portfolio" data-clicks="all" strategy="afterInteractive" />
       </body>
     </html>
   );
